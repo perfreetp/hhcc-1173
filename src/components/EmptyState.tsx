@@ -1,0 +1,43 @@
+import { cn } from '@/lib/utils';
+import { Search, FileX, AlertCircle } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+interface EmptyStateProps {
+  icon?: LucideIcon;
+  title: string;
+  description?: string;
+  action?: React.ReactNode;
+  className?: string;
+}
+
+const defaultIcons = {
+  empty: FileX,
+  search: Search,
+  error: AlertCircle,
+};
+
+export function EmptyState({
+  icon: Icon = defaultIcons.empty,
+  title,
+  description,
+  action,
+  className,
+}: EmptyStateProps) {
+  return (
+    <div
+      className={cn(
+        'flex flex-col items-center justify-center py-16 px-4 text-center',
+        className
+      )}
+    >
+      <div className="w-16 h-16 rounded-full bg-surface-hover flex items-center justify-center mb-4">
+        <Icon className="w-8 h-8 text-text-muted" />
+      </div>
+      <h3 className="text-lg font-medium text-text-primary mb-2">{title}</h3>
+      {description && (
+        <p className="text-sm text-text-muted max-w-md mb-6">{description}</p>
+      )}
+      {action}
+    </div>
+  );
+}
